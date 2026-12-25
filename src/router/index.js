@@ -19,10 +19,15 @@ const router = createRouter({
     history: createWebHistory(),
     routes,
     scrollBehavior(to, from, savedPosition) {
+        if (savedPosition) {
+            return savedPosition
+        }
         if (to.hash) {
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
             return {
                 el: to.hash,
-                behavior: 'smooth',
+                top: 56, // height of the sticky navbar
+                behavior: reduceMotion ? 'auto' : 'smooth',
             }
         }
         return { top: 0 }
