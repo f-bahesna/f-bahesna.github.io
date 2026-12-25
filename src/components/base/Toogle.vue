@@ -1,75 +1,25 @@
 <template>
-  <div class="toggle-wrapper">
-    <label class="toggle">
-      <input type="checkbox" :checked="(mode === 'dark') ? 'checked' : false" @change="$emit('toggle')" />
-      <span class="toggler round"></span>
-    </label>
-  </div>
+  <button type="button" class="-mr-2.5 flex h-10 w-10 items-center justify-center text-muted transition-colors hover:text-ink"
+    :aria-label="label" :title="`${label} (T)`" @click="$emit('toggle')">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <template v-if="mode === 'dark'">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      </template>
+      <path v-else d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+    </svg>
+  </button>
 </template>
 
 <script>
 export default {
-  props: ['mode']
+  props: ['mode'],
+  emits: ['toggle'],
+  computed: {
+    label() {
+      return this.mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+    }
+  }
 }
 </script>
-
-<style>
-.toggle {
-  position: relative;
-  display: inline-block;
-  width: 60px;
-  height: 34px;
-}
-
-.toggle input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.toggler {
-  position: absolute;
-  cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: #15202B;
-  -webkit-transition: 0.4s;
-  transition: 0.4s;
-}
-
-.toggler:before {
-  position: absolute;
-  content: "";
-  height: 26px;
-  width: 26px;
-  left: 4px;
-  bottom: 4px;
-  background: #FFF;
-  -webkit-transition: 0.4s;
-  transition: 0.4s;
-}
-
-input:checked+.toggler {
-  background: #2196F3;
-}
-
-input:focus+toggler {
-  box-shadow: 0 0 2px #2196F3;
-}
-
-input:checked+.toggler:before {
-  -webkit-transform: translateX(26px);
-  -ms-transform: translateX(26px);
-  transform: translateX(26px);
-}
-
-.toggler.round {
-  border-radius: 34px;
-}
-
-.toggler.round:before {
-  border-radius: 50%;
-}
-</style>

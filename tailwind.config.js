@@ -5,14 +5,19 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // Values live in src/index.css so light and dark mode share the same classes.
       colors: {
-        'primary-one': {
-          DEFAULT: '#F8FAFC',
-          BlueLight: '#D9EAFD',
-          GrayLight: '#BCCCDC',
-          DarkGrayCustom: '#9AA6B2'
-        }
-      }
+        page: 'var(--page)',
+        surface: 'var(--surface)',
+        line: 'var(--line)',
+        ink: 'var(--ink)',
+        muted: 'var(--muted)',
+        accent: 'var(--accent)',
+      },
+      fontFamily: {
+        sans: ['Outfit', 'system-ui', 'sans-serif'],
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+      },
     },
   },
   plugins: [],
