@@ -2,9 +2,9 @@
   <section class="shell flex items-start justify-between gap-5 py-8 sm:items-center sm:py-12">
     <div class="min-w-0">
       <h1 class="font-serif text-3xl font-bold sm:text-5xl">Hi! I'm Frada</h1>
-      <p class="mt-2 text-lg font-medium sm:text-xl">Fullstack AI Engineer</p>
+      <p class="mt-2 text-lg font-medium sm:text-xl">Software Engineer | Fintech & Backend Systems</p>
       <p class="mt-1 max-w-xl text-muted">
-        Currently working as a Middle Golang Backend Engineer at Inosoft, Indonesia.
+        Currently working using Golang as a Middle Backend Engineer at Inosoft, Indonesia.
         Passionate about Web Development, Microservices, and Domain-Driven Design (DDD).
       </p>
       <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
